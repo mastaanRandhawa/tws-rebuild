@@ -1,0 +1,35 @@
+---
+title: "OSDU adoption: building the AI-ready data foundation for energy"
+date: "2026-05-14"
+sector: "Energy"
+author: "ThoughtsWin Engineering"
+summary: "Why the standard matters less than what it forces you to fix, and what an OSDU program actually looks like from the inside."
+---
+
+Most energy operators arrive at OSDU with the same expectation: adopt the standard, get interoperability. The standard is real and the interoperability is real, but that framing understates what the work involves and undersells what it returns.
+
+## The problem OSDU is actually solving
+
+Subsurface and operational data in a mature operator spans decades of acquisition, several generations of vendor tooling, and at least one merger. The same well appears under different identifiers in different systems. Units are inconsistent. Provenance is often unrecorded. None of this is unusual, and none of it is anyone's fault — it is the accumulated residue of doing business for forty years.
+
+The consequence is that every analytics or AI initiative pays the same tax. Each project rediscovers which system is authoritative, rebuilds the same joins, and re-derives the same corrections. The cost is not the modeling. It is that the modeling starts from zero every time.
+
+## What adoption forces
+
+OSDU imposes a common data model and a common identity for entities that previously had one per system. Meeting that requirement is the hard part, and it is also the part that produces the value.
+
+To land data in an OSDU-compliant platform, you have to answer questions the organization has been deferring: which system is authoritative for this entity, what is the canonical identifier, what does this field actually mean, and who owns the answer. Those answers are worth more than the platform.
+
+## What a program looks like
+
+In practice, an OSDU program runs in three overlapping tracks.
+
+The first is ingestion and mapping — moving data from source systems into the OSDU schema, which surfaces every inconsistency that mapping exposes. The second is governance, establishing ownership and stewardship for each domain, because a schema without an owner drifts back to inconsistency within a year. The third is consumption, connecting the platform to the analytics and AI workloads that justify the investment.
+
+Running these in sequence rather than in parallel is the most common way these programs stall. Ingestion without a consumption case produces an expensive, well-organized archive that nobody queries.
+
+## The AI connection
+
+The reason this matters now is that AI workloads are less tolerant of data mess than dashboards are. A dashboard with an inconsistent well identifier produces a visibly wrong number that someone catches. A retrieval-augmented agent with the same inconsistency produces a fluent, confident, and wrong answer that nobody catches.
+
+That asymmetry is why we sequence foundation work first. Not because governance is more interesting than models, but because the failure mode of models on bad data is harder to detect and more expensive to unwind.

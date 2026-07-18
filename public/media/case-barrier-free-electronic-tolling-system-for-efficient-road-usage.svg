@@ -1,0 +1,39 @@
+<!-- tws-generated-art: interim artwork, replace with a real asset -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<line x1="144" y1="126" x2="1456" y2="126" stroke="#ededed" stroke-width="1"/>
+<line x1="144" y1="288" x2="1456" y2="288" stroke="#ededed" stroke-width="1"/>
+<line x1="144" y1="450" x2="1456" y2="450" stroke="#ededed" stroke-width="1"/>
+<line x1="144" y1="612" x2="1456" y2="612" stroke="#ededed" stroke-width="1"/>
+<line x1="144" y1="774" x2="1456" y2="774" stroke="#dbdbdb" stroke-width="1"/>
+<rect x="173.82" y="481.93" width="59.64" height="292.07" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="293.09" y="585.47" width="59.64" height="188.53" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="412.36" y="485.71" width="59.64" height="288.29" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="531.64" y="247.18" width="59.64" height="526.82" fill="#4f5bd5"/>
+<rect x="650.91" y="335.39" width="59.64" height="438.61" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="770.18" y="554.79" width="59.64" height="219.21" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="889.45" y="643.54" width="59.64" height="130.46" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="1008.73" y="559.8" width="59.64" height="214.2" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="1128" y="485.16" width="59.64" height="288.84" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="1247.27" y="433.29" width="59.64" height="340.71" fill="#dbdbdb" fill-opacity="0.75"/>
+<rect x="1366.55" y="544.05" width="59.64" height="229.95" fill="#dbdbdb" fill-opacity="0.75"/>
+<polyline points="203.64,436.93 322.91,540.47 442.18,440.71 561.45,202.18 680.73,290.39 800,509.79 919.27,598.54 1038.55,514.8 1157.82,440.16 1277.09,388.29 1396.36,499.05" fill="none" stroke="#1e2124" stroke-width="2" stroke-opacity="0.55"/>
+<rect x="200.14" y="433.43" width="7" height="7" fill="#1e2124"/>
+<rect x="438.68" y="437.21" width="7" height="7" fill="#1e2124"/>
+<rect x="677.23" y="286.89" width="7" height="7" fill="#1e2124"/>
+<rect x="915.77" y="595.04" width="7" height="7" fill="#1e2124"/>
+<rect x="1154.32" y="436.66" width="7" height="7" fill="#1e2124"/>
+<rect x="1392.86" y="495.55" width="7" height="7" fill="#1e2124"/>
+<rect x="191.64" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="310.91" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="430.18" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="549.45" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="668.73" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="788" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="907.27" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="1026.55" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="1145.82" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="1265.09" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="1384.36" y="788" width="24" height="6" fill="#ededed"/>
+<rect x="144" y="58.5" width="120" height="10" fill="#dbdbdb"/>
+</svg>

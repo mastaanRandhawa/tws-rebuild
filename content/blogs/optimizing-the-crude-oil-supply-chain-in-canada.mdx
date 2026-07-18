@@ -1,0 +1,33 @@
+---
+title: "Optimizing the crude oil supply chain in Canada: a mathematical and data-driven approach"
+date: "2026-03-28"
+sector: "Energy"
+author: "ThoughtsWin Engineering"
+summary: "Where the Canadian crude supply chain leaves value on the table, and how optimization models find it without replacing operator judgment."
+---
+
+The Canadian crude supply chain has an unusually constrained shape: production concentrated in Alberta, limited pipeline egress, competing rail capacity, and price differentials that move faster than physical logistics can respond. That combination makes it a good candidate for mathematical optimization and a poor candidate for intuition alone.
+
+## Where the value sits
+
+Most of the recoverable value is not in any single decision. It is in the interaction between decisions that are currently made separately: what to produce, how to route it, when to store, and which differential to accept.
+
+Each of these is managed competently in isolation. The loss appears at the seams, where a locally optimal routing decision constrains a downstream blending decision that would have been worth more.
+
+## Formulating the problem
+
+The tractable formulation treats the network as a flow problem with capacity constraints on pipeline and rail segments, quality constraints on blending, and time-indexed pricing. The objective is netback across the horizon rather than volume moved, which is the distinction that changes the answer most often.
+
+Two modeling choices matter more than the solver. The first is time granularity — too coarse and the model misses the differential swings that motivated the exercise. The second is how quality specifications are represented, since blending constraints are where most naive formulations become either infeasible or unrealistic.
+
+## What data the model needs
+
+The model is only as good as the operational data behind it, and this is where these projects usually run into trouble. Capacity data is often documented at nameplate rather than achievable rates. Quality measurements arrive at inconsistent intervals from different points in the system. Historical pricing is usually the cleanest input and the least useful on its own.
+
+We generally spend more of the engagement on reconciling these inputs than on the optimization itself. That ratio surprises clients and it should not — it is the same pattern in every applied optimization problem.
+
+## Keeping the operator in the loop
+
+An optimization model that returns a schedule without explanation gets overridden the first time it disagrees with an experienced scheduler, and then it gets ignored. The models we deploy expose the binding constraints alongside the recommendation, so the scheduler can see why the model wants what it wants.
+
+That transparency is not a courtesy. Schedulers routinely hold context the model does not — a maintenance window not yet in the system, a counterparty relationship worth protecting. The model's job is to narrow the search space and surface the tradeoff, not to remove the person who knows what is missing from it.

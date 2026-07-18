@@ -6,10 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:links": "node scripts/check-links.mjs",
+    "check:console": "node scripts/check-console.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:all": "npm run check:links && npm run check:console && npm run check:contrast && npm run check:motion",
+    "check:motion": "node scripts/check-motion.mjs",
+    "media:manifest": "tsx scripts/media-manifest.mjs",
+    "media:art": "tsx scripts/generate-art.mjs",
+    "build:pages": "cross-env DEPLOY_TARGET=pages next build && node scripts/emit-redirects.mjs"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
+    "motion": "^12.42.2",
     "next": "16.2.10",
+    "next-mdx-remote": "^6.0.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -18,9 +29,12 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "playwright": "^1.61.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.1",
     "typescript": "^5"
   }
 }

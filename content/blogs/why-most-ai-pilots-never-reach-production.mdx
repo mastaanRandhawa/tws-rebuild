@@ -1,0 +1,31 @@
+---
+title: "Why most AI pilots never reach production"
+date: "2026-06-19"
+sector: "Perspective"
+author: "ThoughtsWin Engineering"
+summary: "The failure is rarely the model. It is that the pilot was allowed to skip the conditions production requires."
+---
+
+A pilot that works and a system that runs are different artifacts. Most organizations discover this after the pilot has already been declared a success.
+
+## The pilot's advantages are the production system's constraints
+
+A pilot runs on a curated extract, prepared by the person who understands the data best, over a window chosen because the data was good in it. Nothing about that is dishonest — it is the correct way to test whether a signal exists.
+
+The trouble is that every one of those advantages disappears in production. The extract becomes a live pipeline with upstream owners who change schemas without notice. The curator moves to the next project. The window becomes all windows, including the ones with the sensor outage.
+
+## Three conditions that decide the outcome
+
+**Data ownership.** Someone must own the freshness and correctness of each input, with the authority to fix it. If a pipeline breaks and the answer to "whose is this" takes a week, the model is already unreliable.
+
+**A decision that changes.** A model that informs a decision nobody is empowered to make differently produces interesting reports and no value. We ask early which decision changes and who makes it. If there is no clear answer, the problem is not yet ready for a model.
+
+**Monitoring on inputs, not just outputs.** Accuracy monitoring catches degradation after it has affected decisions. Input distribution monitoring catches it as it happens. Most pilots ship with neither.
+
+## What to do differently
+
+Run the pilot against the pipeline you will actually have, not the extract. Accept worse pilot metrics in exchange for honest ones. A pilot that scores lower on real infrastructure is more informative than one that scores higher on curated data, because only one of them tells you what production will look like.
+
+Decide the ownership and monitoring questions before the modeling starts, while there is still appetite to answer them. After a successful pilot, the pressure is to deploy immediately, and that is the worst moment to discover that nobody owns the input data.
+
+None of this is an argument against pilots. It is an argument for pilots that test the thing that actually fails.

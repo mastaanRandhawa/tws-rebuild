@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------
+   ThoughtsWin design system
+   Near-monochrome, hairline borders, square corners, light headings.
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-ink: #1e2124;
+  --color-ink-deep: #0d0e10;
+  --color-paper: #ffffff;
+  --color-mist: #f3f3f3;
+  --color-line: #dbdbdb;
+  --color-line-dark: #2c3034;
+  /* #666 not #767676: the lighter grey is 4.54:1 on white but only 4.09:1
+     on the mist bands, which fails AA for the 18px body text that uses it. */
+  --color-muted: #666666;
+  --color-muted-dark: #8b9196;
+
+  /* ThoughtsWin brand cyan, taken from the live site.
+     `accent` is 2.49:1 on white — graphics, borders, and text on dark only.
+     `accent-deep` is 6.06:1 on white for text on light surfaces. */
+  --color-accent: #06b0ed;
+  --color-accent-deep: #056a8f;
+  --color-accent-soft: #e8f7fd;
+
+  /* Categorical hues for product and sector cards. Each is AA on white
+     (6:1 or better) so it can carry the card's eyebrow text. */
+  --color-hue-cyan: #056a8f;
+  --color-hue-indigo: #3a45a8;
+  --color-hue-teal: #0a6e62;
+  --color-hue-amber: #8a5300;
+  --color-hue-violet: #5b2fd0;
+
+  /* Bright counterparts, used only for the graphic rule on each card. */
+  --color-bar-cyan: #06b0ed;
+  --color-bar-indigo: #4f5bd5;
+  --color-bar-teal: #0e9a8a;
+  --color-bar-amber: #e08a00;
+  --color-bar-violet: #7c4dff;
+
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.65;
+
+  --spacing-section: 7.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  /* Headings are light (400), never bold. This is the core of the look. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-eyebrow {
+    font-size: 0.625rem;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ---------------------------------------------------------------
+     Motion. Every effect here is opacity, blur, scale, color, or a
+     horizontal sweep. Nothing translates vertically by design.
+     --------------------------------------------------------------- */
+
+  /* Underline that wipes in from the left on hover. */
+  .link-sweep {
+    position: relative;
+  }
+  .link-sweep::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-sweep:hover::after,
+  .link-sweep:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Button fill that wipes across from the left. The label sits above it. */
+  .btn-sweep {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0.1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-sweep:hover::before,
+  .btn-sweep:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  /* Mega-menu and drawer entrance: fade and de-blur, no vertical slide. */
+  .menu-in {
+    animation: menu-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Hero headline wipes in horizontally behind a clip. */
+  .wipe-in {
+    animation: wipe-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
