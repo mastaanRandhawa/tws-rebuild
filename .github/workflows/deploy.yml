@@ -46,12 +46,16 @@ jobs:
         id: base
         run: |
           REPO="${GITHUB_REPOSITORY#*/}"
-          if [ "$REPO" = "${GITHUB_REPOSITORY_OWNER}.github.io" ]; then
+          # github.io hosts are lowercase. GITHUB_REPOSITORY_OWNER preserves the
+          # account's display casing, which would emit mixed-case canonical and
+          # sitemap URLs — resolvable, but not byte-identical to the real origin.
+          OWNER="$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"
+          if [ "$REPO" = "${OWNER}.github.io" ]; then
             echo "path=" >> "$GITHUB_OUTPUT"
-            echo "url=https://${GITHUB_REPOSITORY_OWNER}.github.io" >> "$GITHUB_OUTPUT"
+            echo "url=https://${OWNER}.github.io" >> "$GITHUB_OUTPUT"
           else
             echo "path=/$REPO" >> "$GITHUB_OUTPUT"
-            echo "url=https://${GITHUB_REPOSITORY_OWNER}.github.io/$REPO" >> "$GITHUB_OUTPUT"
+            echo "url=https://${OWNER}.github.io/$REPO" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Lint and typecheck
