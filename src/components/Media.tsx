@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { slot, resolveMedia } from "@/lib/media";
 import { VideoLoop } from "./VideoLoop";
+import { Play, ImageIcon } from "./icons";
 
 /**
  * Renders the asset backing a media slot, or a labelled placeholder if the file
@@ -90,7 +91,8 @@ function MediaPlaceholder({
   return (
     <div className="absolute inset-0 flex flex-col justify-between border border-dashed border-line bg-mist p-4 md:p-6">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-eyebrow text-accent-deep">
+        <span className="text-eyebrow inline-flex items-center gap-1.5 text-accent-deep">
+          {kind === "video" ? <Play size={14} /> : <ImageIcon size={14} />}
           {kind === "video" ? "Video slot" : "Image slot"}
           {optional ? " — optional" : ""}
         </span>

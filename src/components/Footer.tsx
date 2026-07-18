@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "./ui";
+import { Mail, Phone, Pin } from "./icons";
 import { site, offices, products, services, sectors } from "@/lib/site";
 
 const company = [
@@ -69,11 +70,15 @@ export function Footer() {
           {offices.map((o) => (
             <div key={o.city}>
               <p className="text-eyebrow mb-2 text-accent">{o.region}</p>
-              <p className="text-base text-paper/80">{o.city}</p>
+              <p className="flex items-center gap-2 text-base text-paper/80">
+                <Pin size={15} className="shrink-0 text-accent" />
+                {o.city}
+              </p>
               <a
                 href={`tel:${o.phone.replace(/[^+\d]/g, "")}`}
-                className="text-base text-paper/60 transition-colors hover:text-paper"
+                className="mt-0.5 flex items-center gap-2 text-base text-paper/60 transition-colors hover:text-accent"
               >
+                <Phone size={15} className="shrink-0" />
                 {o.phone}
               </a>
             </div>
@@ -84,14 +89,16 @@ export function Footer() {
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a
               href={`mailto:${site.email}`}
-              className="text-base text-paper/60 transition-colors hover:text-paper"
+              className="flex items-center gap-2 text-base text-paper/60 transition-colors hover:text-accent"
             >
+              <Mail size={15} className="shrink-0" />
               {site.email}
             </a>
             <a
               href={`mailto:${site.support}`}
-              className="text-base text-paper/60 transition-colors hover:text-paper"
+              className="flex items-center gap-2 text-base text-paper/60 transition-colors hover:text-accent"
             >
+              <Mail size={15} className="shrink-0" />
               {site.support}
             </a>
           </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowRight } from "./icons";
 
 /* Inner max-width used by every full-bleed section. */
 export function Container({
@@ -158,14 +159,18 @@ export function Rule({ className = "" }: { className?: string }) {
 }
 
 /* Arrow that slides right on parent hover. Horizontal only. */
-export function Arrow({ className = "" }: { className?: string }) {
+export function Arrow({
+  className = "",
+  size = 18,
+}: {
+  className?: string;
+  size?: number;
+}) {
   return (
-    <span
-      aria-hidden
-      className={`inline-block transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 ${className}`}
-    >
-      &#8594;
-    </span>
+    <ArrowRight
+      size={size}
+      className={`inline-block shrink-0 align-[-0.2em] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 ${className}`}
+    />
   );
 }
 

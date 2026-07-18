@@ -1,5 +1,6 @@
 import { Section, Eyebrow, Heading, Button } from "./ui";
 import { site } from "@/lib/site";
+import { Mail } from "./icons";
 
 export function ContactBand({
   title = "Empower your data-to-decision journey.",
@@ -23,8 +24,9 @@ export function ContactBand({
             </Button>
             <a
               href={`mailto:${site.email}`}
-              className="px-5 py-3.5 text-base text-paper/70 transition-colors hover:text-paper"
+              className="inline-flex items-center gap-2 px-5 py-3.5 text-base text-paper/70 transition-colors hover:text-accent"
             >
+              <Mail size={16} className="shrink-0" />
               {site.email}
             </a>
           </div>

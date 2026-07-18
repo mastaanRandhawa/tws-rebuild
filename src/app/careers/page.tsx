@@ -3,6 +3,7 @@ import { Section, Eyebrow, Heading, Button } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { Media } from "@/components/Media";
+import { ArrowRight, Pin } from "@/components/icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -63,14 +64,18 @@ export default function CareersPage() {
                     href={`mailto:${site.email}?subject=${encodeURIComponent(
                       `Application — ${r.title}`
                     )}`}
-                    className="border border-ink px-4 py-2 text-base transition-colors hover:bg-ink hover:text-paper"
+                    className="group inline-flex items-center gap-2 border border-ink px-4 py-2 text-base transition-colors hover:border-accent-deep hover:text-accent-deep"
                   >
                     Apply
+                    <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                 </div>
                 <p className="mt-3 max-w-2xl text-base text-muted">{r.body}</p>
                 <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-                  <span className="text-eyebrow text-muted">{r.location}</span>
+                  <span className="text-eyebrow inline-flex items-center gap-1.5 text-muted">
+                    <Pin size={13} />
+                    {r.location}
+                  </span>
                   <span className="text-eyebrow text-muted">{r.experience}</span>
                 </div>
               </div>

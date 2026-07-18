@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
 import { Container } from "./ui";
+import { MenuToggleIcon, ChevronDown, ArrowRight } from "./icons";
 
 export function Header() {
   const [open, setOpen] = useState<string | null>(null);
@@ -58,7 +59,7 @@ export function Header() {
             {nav.map((group) => (
               <div key={group.label} className="py-2">
                 <button
-                  className={`link-sweep text-base transition-colors duration-300 ${
+                  className={`link-sweep inline-flex items-center gap-1 text-base transition-colors duration-300 ${
                     open === group.label ? "text-accent-deep" : "text-muted hover:text-accent-deep"
                   }`}
                   onMouseEnter={() => setOpen(group.label)}
@@ -69,6 +70,12 @@ export function Header() {
                   aria-expanded={open === group.label}
                 >
                   {group.label}
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      open === group.label ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
               </div>
             ))}
@@ -90,12 +97,13 @@ export function Header() {
 
           {/* Mobile toggle */}
           <button
-            className="text-base lg:hidden"
+            className="-mr-2 p-2 transition-colors hover:text-accent-deep lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
-            aria-label="Toggle navigation"
+            aria-controls="mobile-nav"
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
           >
-            {mobileOpen ? "Close" : "Menu"}
+            <MenuToggleIcon open={mobileOpen} />
           </button>
         </div>
       </Container>
@@ -130,7 +138,7 @@ export function Header() {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="menu-in fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-paper lg:hidden">
+        <div id="mobile-nav" className="menu-in fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-paper lg:hidden">
           <Container className="py-8">
             {nav.map((group) => (
               <div key={group.label} className="mb-8">
@@ -140,10 +148,11 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="border-t border-line py-3 text-lg"
+                      className="group flex items-center justify-between border-t border-line py-3 text-lg"
                       onClick={() => setMobileOpen(false)}
                     >
                       {item.label}
+                      <ArrowRight size={16} className="text-muted transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   ))}
                 </div>
@@ -153,10 +162,11 @@ export function Header() {
               <p className="text-eyebrow mb-3 text-accent-deep">Impact</p>
               <Link
                 href="/case-study/"
-                className="border-t border-line block py-3 text-lg"
+                className="group flex items-center justify-between border-t border-line py-3 text-lg"
                 onClick={() => setMobileOpen(false)}
               >
                 Case Studies
+                <ArrowRight size={16} className="text-muted transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
             <Link

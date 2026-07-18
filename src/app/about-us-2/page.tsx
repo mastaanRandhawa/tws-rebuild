@@ -3,6 +3,7 @@ import { Section, Eyebrow, Heading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { Media } from "@/components/Media";
+import { Phone, Pin } from "@/components/icons";
 import { leadershipPhotosReady, leaderSlotId } from "@/lib/media";
 import { ContactBand } from "@/components/ContactBand";
 import { site, values, leadership, offices } from "@/lib/site";
@@ -123,11 +124,15 @@ export default function AboutPage() {
             <Reveal key={o.city} delay={i * 0.05}>
               <div className="border-t border-line pt-5">
                 <Eyebrow>{o.region}</Eyebrow>
-                <p className="mt-2 text-lg">{o.city}</p>
+                <p className="mt-2 flex items-center gap-2 text-lg">
+                  <Pin size={16} className="shrink-0 text-accent-deep" />
+                  {o.city}
+                </p>
                 <a
                   href={`tel:${o.phone.replace(/[^+\d]/g, "")}`}
-                  className="text-base text-muted transition-colors hover:text-ink"
+                  className="mt-0.5 flex items-center gap-2 text-base text-muted transition-colors hover:text-accent-deep"
                 >
+                  <Phone size={16} className="shrink-0" />
                   {o.phone}
                 </a>
               </div>

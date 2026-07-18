@@ -1,4 +1,5 @@
 import { Eyebrow } from "./ui";
+import { Plus } from "./icons";
 
 export function FAQ({ items }: { items: { q: string; a: string }[] }) {
   return (
@@ -11,12 +12,10 @@ export function FAQ({ items }: { items: { q: string; a: string }[] }) {
           <details key={item.q} className="group border-b border-line py-5">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-xl transition-colors group-open:text-accent-deep hover:text-accent-deep [&::-webkit-details-marker]:hidden">
               {item.q}
-              <span
-                aria-hidden
-                className="mt-1 shrink-0 text-accent-deep transition-transform duration-200 group-open:rotate-45"
-              >
-                +
-              </span>
+              <Plus
+                size={20}
+                className="mt-1.5 shrink-0 text-accent-deep transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45"
+              />
             </summary>
             {/* Fades in place; the disclosure height is not animated, so
                 surrounding copy never slides. */}

@@ -3,6 +3,7 @@ import { Section, Eyebrow, Heading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
+import { Mail, Phone, Pin } from "@/components/icons";
 import { site, offices } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,14 +33,16 @@ export default function ContactPage() {
               <div className="mt-4 space-y-1">
                 <a
                   href={`mailto:${site.email}`}
-                  className="block text-lg transition-colors hover:text-muted"
+                  className="flex items-center gap-2.5 text-lg transition-colors hover:text-accent-deep"
                 >
+                  <Mail size={18} className="shrink-0 text-accent-deep" />
                   {site.email}
                 </a>
                 <a
                   href={`mailto:${site.support}`}
-                  className="block text-lg transition-colors hover:text-muted"
+                  className="flex items-center gap-2.5 text-lg transition-colors hover:text-accent-deep"
                 >
+                  <Mail size={18} className="shrink-0 text-accent-deep" />
                   {site.support}
                 </a>
               </div>
@@ -49,11 +52,15 @@ export default function ContactPage() {
                 {offices.map((o) => (
                   <div key={o.city} className="border-t border-line py-4">
                     <p className="text-eyebrow text-muted">{o.region}</p>
-                    <p className="mt-1 text-lg">{o.city}</p>
+                    <p className="mt-1 flex items-center gap-2 text-lg">
+                      <Pin size={16} className="shrink-0 text-accent-deep" />
+                      {o.city}
+                    </p>
                     <a
                       href={`tel:${o.phone.replace(/[^+\d]/g, "")}`}
-                      className="text-base text-muted transition-colors hover:text-ink"
+                      className="mt-0.5 flex items-center gap-2 text-base text-muted transition-colors hover:text-accent-deep"
                     >
+                      <Phone size={16} className="shrink-0" />
                       {o.phone}
                     </a>
                   </div>
