@@ -8,7 +8,15 @@ for(const p of pages){
   const page=await ctx.newPage();
   await page.goto(ORIGIN+p,{waitUntil:'networkidle'});
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
-  await page.waitForTimeout(500);
+  // Wait for every reveal to fire AND for its transition to finish. Measuring
+  // mid-transition reads a partial opacity as a contrast failure — a false
+  // positive that looks exactly like a real one.
+  await page.waitForFunction(
+    () => !document.querySelector('[data-reveal="hidden"]'),
+    null,
+    { timeout: 5000 }
+  ).catch(() => {});
+  await page.waitForTimeout(1200);
   const r=await page.evaluate(()=>{
     // Resolve any CSS color (oklab, alpha, etc.) to sRGB via the canvas,
     // then composite over the resolved background. Naive regex parsing of
@@ -27,10 +35,17 @@ for(const p of pages){
       const t=(el.textContent||'').trim();
       if(!t||el.children.length>0) continue;
       const cs=getComputedStyle(el);
-      if(cs.visibility==='hidden'||cs.display==='none'||Number(cs.opacity)<0.5) continue;
+      if(cs.visibility==='hidden'||cs.display==='none') continue;
+      // Accumulate opacity from the element and its ancestors. Reading only
+      // `color` misses `opacity-55` style dimming, which lowers effective
+      // contrast just as much as a lighter colour would.
+      let eff=1, node=el;
+      while(node && node!==document.documentElement){ eff*=Number(getComputedStyle(node).opacity); node=node.parentElement; }
+      if(eff<0.05) continue;
       const fgRaw=toRGBA(cs.color); if(fgRaw[3]===0) continue;
       const bg=bgOf(el);
-      const fg=over(fgRaw,bg);
+      // Fold the inherited opacity into the alpha before compositing.
+      const fg=over([fgRaw[0],fgRaw[1],fgRaw[2],fgRaw[3]*eff],bg);
       const l1=lum(fg),l2=lum(bg);
       const cr=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
       const size=parseFloat(cs.fontSize), bold=Number(cs.fontWeight)>=700;

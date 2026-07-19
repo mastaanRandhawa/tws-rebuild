@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Section, Eyebrow, Heading, Card, HueBar, hueAt } from "@/components/ui";
+import { Section, Eyebrow, Heading, Card } from "@/components/ui";
+import { FeatureGrid } from "@/components/FeatureGrid";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { Media } from "@/components/Media";
@@ -45,15 +46,20 @@ export default async function ProductPage({
         cta={{ label: "Book a demo", href: "/contact-us/" }}
       />
 
-      {/* Problem */}
+      {/* Problem — the statement is the visual event; supporting prose sits
+          beside it on a narrow measure rather than as one wide slab. */}
       <Section tone="mist">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+        <Reveal>
+          <Eyebrow>The problem</Eyebrow>
+        </Reveal>
+        <div className="mt-8 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <Reveal>
-            <Eyebrow>The problem</Eyebrow>
+            <p className="border-l-2 border-accent pl-6 text-3xl leading-[1.15] md:text-4xl lg:text-5xl">
+              {p.problem.title}
+            </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <Heading className="text-3xl md:text-4xl">{p.problem.title}</Heading>
-            <p className="mt-6 max-w-2xl text-lg text-muted">{p.problem.body}</p>
+            <p className="text-lg text-muted lg:pt-2">{p.problem.body}</p>
           </Reveal>
         </div>
       </Section>
@@ -81,54 +87,41 @@ export default async function ProductPage({
             What {p.name} does.
           </Heading>
         </Reveal>
-        <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {p.features.map((f, i) => (
-            <Reveal key={f.name} delay={i * 0.04}>
-              <div className="group relative h-full bg-mist p-7 pt-8 transition-colors duration-400 ease-out hover:bg-paper">
-                <HueBar hue={hueAt(i)} />
-                <h3 className="text-xl">{f.name}</h3>
-                <p className="mt-2 text-base text-muted">{f.body}</p>
-              </div>
-            </Reveal>
-          ))}
-          {/* Fill the trailing cells so the grid gap does not read as a grey block. */}
-          {Array.from({
-            length: (3 - (p.features.length % 3)) % 3,
-          }).map((_, i) => (
-            <div key={`filler-${i}`} className="hidden bg-mist lg:block" />
-          ))}
-        </div>
+        <FeatureGrid
+          items={p.features.map((f) => ({ title: f.name, body: f.body }))}
+          tone="mist"
+        />
       </Section>
 
       {/* Benefits + use cases */}
       <Section tone="ink">
-        <div className="grid gap-14 lg:grid-cols-2">
-          <Reveal>
-            <Eyebrow tone="onDark">Benefits</Eyebrow>
-            <ul className="mt-6">
-              {p.benefits.map((b) => (
-                <li
-                  key={b}
-                  className="border-t border-line-dark py-4 text-lg text-paper/80"
-                >
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Eyebrow tone="onDark">Use cases</Eyebrow>
-            <ul className="mt-6">
-              {p.useCases.map((u) => (
-                <li
-                  key={u}
-                  className="border-t border-line-dark py-4 text-lg text-paper/80"
-                >
-                  {u}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+          {(
+            [
+              { label: "Benefits", items: p.benefits },
+              { label: "Use cases", items: p.useCases },
+            ] as const
+          ).map((col, ci) => (
+            <Reveal key={col.label} delay={ci * 0.1}>
+              <Eyebrow tone="onDark">{col.label}</Eyebrow>
+              <ul className="mt-6">
+                {col.items.map((item, i) => (
+                  <li
+                    key={item}
+                    className="group flex items-baseline gap-5 border-t border-line-dark py-4"
+                  >
+                    <span
+                      aria-hidden
+                      className="text-eyebrow shrink-0 text-accent"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-lg text-paper/80">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
@@ -142,9 +135,12 @@ export default async function ProductPage({
             .filter((x) => x.slug !== p.slug)
             .map((x, i) => (
               <Reveal key={x.slug} delay={i * 0.05}>
-                <Card href={`/${x.slug}/`}>
+                <Card href={`/${x.slug}/`} className="lift">
                   <Eyebrow>{x.kicker}</Eyebrow>
                   <h3 className="mt-3 text-xl">{x.name}</h3>
+                  <p className="mt-2 line-clamp-2 text-base text-muted">
+                    {x.summary}
+                  </p>
                 </Card>
               </Reveal>
             ))}

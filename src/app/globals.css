@@ -12,6 +12,9 @@
   --color-mist: #f3f3f3;
   --color-line: #dbdbdb;
   --color-line-dark: #2c3034;
+  /* Index numerals on tiles. Large text needs 3:1; #DBDBDB was 1.25:1.
+     They are aria-hidden but still carry list position visually. */
+  --color-numeral: #8a8a8a;
   /* #666 not #767676: the lighter grey is 4.54:1 on white but only 4.09:1
      on the mist bands, which fails AA for the 18px body text that uses it. */
   --color-muted: #666666;
@@ -149,6 +152,82 @@
   /* Hero headline wipes in horizontally behind a clip. */
   .wipe-in {
     animation: wipe-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Route transition, replayed by app/template.tsx on every navigation. */
+  .page-in {
+    animation: page-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Ambient gradient drift for dark bands. Very slow, very low contrast —
+     atmosphere, not decoration. Transform-only, so it composites. */
+  .drift-slow {
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+  .drift-slower {
+    animation: drift 38s ease-in-out infinite alternate-reverse;
+  }
+
+  /* Grid node pulse. The element carries a base opacity that the animation
+     overrides while running; under reduced motion the global rule collapses
+     the duration, the animation completes immediately, and `animation-fill-mode:
+     none` drops it back to that base. No JS branch, so no hydration risk. */
+  .node-pulse {
+    animation: node-pulse 4s ease-in-out infinite;
+  }
+
+  /* Self-drawing stroke paths. Set pathLength={1} on the element. */
+  .draw-in {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Faux-3D lift: scale and border only, never a vertical offset. */
+  .lift {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease-out,
+      background-color 0.3s ease-out;
+  }
+  .lift:hover {
+    transform: scale(1.012);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6%, 0, 0) scale(1.15);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
   }
 }
 

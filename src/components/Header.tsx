@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
 import { Container } from "./ui";
 import { MenuToggleIcon, ChevronDown, ArrowRight } from "./icons";
+import { Logomark } from "./Logomark";
+import { ScrollProgress } from "./ScrollProgress";
 
 export function Header() {
   const [open, setOpen] = useState<string | null>(null);
@@ -47,11 +49,14 @@ export function Header() {
         <div className="flex h-16 items-center justify-between md:h-20">
           <Link
             href="/"
-            className="text-lg tracking-tight"
+            className="group flex items-center gap-2.5 text-lg tracking-tight"
             onClick={() => setMobileOpen(false)}
           >
-            ThoughtsWin
-            <span className="text-muted"> Systems</span>
+            <Logomark />
+            <span>
+              ThoughtsWin
+              <span className="text-muted"> Systems</span>
+            </span>
           </Link>
 
           {/* Desktop navigation */}
@@ -107,6 +112,8 @@ export function Header() {
           </button>
         </div>
       </Container>
+
+      <ScrollProgress />
 
       {/* Desktop mega-menu */}
       {open && (

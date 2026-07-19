@@ -1,16 +1,25 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-
 /**
  * Hairline grid with slow-pulsing brand-cyan nodes and a soft corner wash.
+ *
+ * Pure CSS, and deliberately a server component with no reduced-motion branch.
+ *
+ * The previous version read `prefers-reduced-motion` during render via
+ * framer-motion's hook and swapped `<motion.rect>` for a plain `<rect>`. The
+ * server cannot know that preference, so it always emitted the animated branch
+ * — and any visitor with reduced motion enabled hydrated the *other* branch and
+ * threw a hydration mismatch. Branching markup on a client-only media query is
+ * unsafe by construction.
+ *
+ * Instead the markup is identical everywhere and CSS handles the preference:
+ * each node carries a base `opacity="0.6"`, the pulse animation overrides it
+ * while running, and the global reduced-motion rule in globals.css collapses
+ * the duration so the animation finishes immediately and the element falls back
+ * to that base opacity. No JS, no hydration risk, no framer-motion.
  *
  * Placeholder for the muted video loops the design calls for — Palantir runs
  * six on its homepage. Swap this for <video> once footage exists.
  */
 export function GridField({ className = "" }: { className?: string }) {
-  const reduced = useReducedMotion();
-
   const cols = 24;
   const rows = 10;
   const nodes = [
@@ -40,27 +49,18 @@ export function GridField({ className = "" }: { className?: string }) {
         </g>
 
         <g fill="var(--color-accent)">
-          {nodes.map(([x, y], i) =>
-            reduced ? (
-              <rect key={i} x={x * 40 - 3} y={y * 40 - 3} width="6" height="6" opacity="0.6" />
-            ) : (
-              <motion.rect
-                key={i}
-                x={x * 40 - 3}
-                y={y * 40 - 3}
-                width="6"
-                height="6"
-                initial={{ opacity: 0.2 }}
-                animate={{ opacity: [0.2, 0.9, 0.2] }}
-                transition={{
-                  duration: 4,
-                  delay: i * 0.45,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-            )
-          )}
+          {nodes.map(([x, y], i) => (
+            <rect
+              key={i}
+              x={x * 40 - 3}
+              y={y * 40 - 3}
+              width="6"
+              height="6"
+              opacity="0.6"
+              className="node-pulse"
+              style={{ animationDelay: `${i * 0.45}s` }}
+            />
+          ))}
         </g>
       </svg>
     </div>

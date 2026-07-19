@@ -6,6 +6,7 @@ import { Media } from "@/components/Media";
 import { Phone, Pin } from "@/components/icons";
 import { leadershipPhotosReady, leaderSlotId } from "@/lib/media";
 import { ContactBand } from "@/components/ContactBand";
+import { StatsBand } from "@/components/StatsBand";
 import { site, values, leadership, offices } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -77,6 +78,11 @@ export default function AboutPage() {
           <div className="hidden bg-mist lg:block" />
         </div>
       </Section>
+
+      {/* Company facts sit here rather than on the homepage: they describe the
+          shape of the firm, and on the homepage they landed directly after the
+          dark positioning band, stacking two ink sections into one dark void. */}
+      <StatsBand tone="mist" />
 
       {/* Leadership. Renders as a text list until every headshot exists — see
           leadershipPhotosReady() for why it is all-or-nothing. */}

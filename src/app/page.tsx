@@ -15,6 +15,8 @@ import { Reveal } from "@/components/Reveal";
 import { HeroMedia } from "@/components/HeroMedia";
 import { Media } from "@/components/Media";
 import { ContactBand } from "@/components/ContactBand";
+import { KineticHeading } from "@/components/KineticHeading";
+import { ProcessFlow } from "@/components/ProcessFlow";
 import { products, services, sectors, caseStudies, partners } from "@/lib/site";
 
 const featured = caseStudies.filter((c) =>
@@ -36,10 +38,10 @@ export default function Home() {
             <Reveal>
               <Eyebrow>Data &amp; AI, end to end</Eyebrow>
             </Reveal>
-            <Heading level={1} className="wipe-in mt-6 max-w-4xl [animation-delay:0.1s]">
-              The answer is already in your data. It is just in eleven
-              different systems.
-            </Heading>
+            <KineticHeading
+              text="The answer is already in your data. It is just in eleven different systems."
+              className="mt-6 max-w-4xl text-4xl md:text-6xl lg:text-7xl"
+            />
             <Reveal delay={0.16}>
               <p className="mt-8 max-w-2xl text-lg text-muted md:text-xl">
                 We unify structured and unstructured enterprise data, then put
@@ -85,7 +87,7 @@ export default function Home() {
               <Reveal key={p.slug} delay={i * 0.05}>
                 <Link
                   href={`/${p.slug}/`}
-                  className="group relative flex h-full flex-col bg-paper p-8 pt-9 transition-colors duration-400 ease-out hover:bg-accent-soft/60"
+                  className="lift group relative flex h-full flex-col bg-paper p-8 pt-9 hover:bg-accent-soft/60"
                 >
                   <HueBar hue={hue} />
                   <Eyebrow className={hueText[hue]} tone="muted">
@@ -141,6 +143,11 @@ export default function Home() {
             );
           })}
         </div>
+      </Section>
+
+      {/* Engagement pipeline — scroll-driven */}
+      <Section tone="paper">
+        <ProcessFlow />
       </Section>
 
       {/* Positioning band */}
@@ -243,12 +250,21 @@ export default function Home() {
               <Reveal key={s.slug} delay={i * 0.04}>
                 <Link
                   href={s.path}
-                  className="group relative flex h-full flex-col bg-mist p-7 pt-8 transition-colors duration-400 ease-out hover:bg-paper"
+                  className="lift group relative flex h-full flex-col bg-mist p-7 pt-8 hover:bg-paper"
                 >
                   <HueBar hue={hue} />
                   <h3 className="text-xl">{s.name}</h3>
                   <p className="mt-2 flex-1 text-base text-muted">{s.headline}</p>
-                  <Arrow className={`mt-5 ${hueText[hue]}`} />
+                  {/* Progressive disclosure: the count fades in on hover in
+                      space that is always reserved, so nothing reflows. */}
+                  <span className="mt-5 flex items-center justify-between">
+                    <span
+                      className={`text-eyebrow opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${hueText[hue]}`}
+                    >
+                      {s.solutions.length} solution areas
+                    </span>
+                    <Arrow className={hueText[hue]} />
+                  </span>
                 </Link>
               </Reveal>
             );

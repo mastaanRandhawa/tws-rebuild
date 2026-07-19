@@ -83,7 +83,7 @@ export const products: Product[] = [
       "Amplifi unifies the documents, video, audio, and databases scattered across your organization into a single knowledge base — then lets you deploy agents that reason over it and act.",
     problem: {
       title: "Your context is fragmented across systems that never talk.",
-      body: "The answer to most enterprise questions already exists, split across a contract in SharePoint, a reading in a historian, and a decision recorded in a meeting nobody transcribed. Retrieval alone does not close that gap. Amplifi builds the connective tissue — a knowledge graph over structured and unstructured sources — so an agent can follow a question across all of it and show its work.",
+      body: "The answer usually exists already — split across a contract in SharePoint, a reading in a historian, and a decision nobody transcribed. Retrieval alone does not close that gap. Amplifi builds a knowledge graph over both structured and unstructured sources, so an agent can follow a question across all of it and show its work.",
     },
     features: [
       { name: "Contextualization engine", body: "Unifies scattered sources into one queryable knowledge base." },
@@ -118,7 +118,7 @@ export const products: Product[] = [
       "DREX reads engineering drawings the way an engineer does — title grids, revision blocks, asset tags, and the relationships between them — and returns structured data your systems can use.",
     problem: {
       title: "Asset data is trapped in drawings nobody can query.",
-      body: "Digital twin and asset registry programs stall at the same place: decades of P&IDs, isometrics, and general arrangements that exist only as scans. Manual extraction is slow, expensive, and inconsistent between technicians. DREX combines computer vision with deep learning to do it at volume, with minimal training per drawing set.",
+      body: "Digital twin and asset registry programs stall in the same place: decades of P&IDs and isometrics that exist only as scans. Manual extraction is slow and inconsistent between technicians. DREX does it at volume, with minimal training per drawing set.",
     },
     features: [
       { name: "Title grid extraction", body: "Drawing numbers, revision info, and facility details." },
@@ -145,7 +145,7 @@ export const products: Product[] = [
       "Scaida analyzes radiology studies for fractures, hemorrhages, and tumors, integrates with existing HIS and PACS, and prioritizes the worklist — while the clinical judgment stays with the clinician.",
     problem: {
       title: "Imaging volume is growing faster than radiology headcount.",
-      body: "Queues lengthen, and the critical study waits behind the routine one. Scaida triages by findings so the urgent case surfaces first, and populates reporting templates so time goes to interpretation rather than transcription.",
+      body: "Queues lengthen, and the critical study waits behind the routine one. Scaida triages by findings so urgent cases surface first, and fills reporting templates so time goes to interpretation rather than transcription.",
     },
     features: [
       { name: "Scaida Flow", body: "Cloud case management with template-driven reporting." },
@@ -172,7 +172,7 @@ export const products: Product[] = [
       "Authentify detects synthetic audio and video and authenticates identity at the point of transaction — for enterprises defending against fraud and for investigators verifying digital evidence.",
     problem: {
       title: "Video is no longer proof of presence.",
-      body: "Video KYC, insurance claims, and remote onboarding all assume the person on camera is real. Generated media has made that assumption unsafe. Authentify runs multiple detection algorithms at chunk level across a file and reports where and how confidently it finds manipulation.",
+      body: "Video KYC, insurance claims, and remote onboarding all assume the person on camera is real. Generated media has made that unsafe. Authentify scores a file with several detection models and reports where — and how confidently — it finds manipulation.",
     },
     features: [
       { name: "Multi-algorithm detection", body: "Several models score the same media independently." },
@@ -203,7 +203,7 @@ export const products: Product[] = [
       "Voice AI adds natural-language search, navigation, ordering, and form completion to applications — widening access for users who cannot comfortably use a screen and shortening the path for those who can.",
     problem: {
       title: "The interface assumes a free hand and a steady screen.",
-      body: "In a warehouse, a vehicle, a clinic, or a kitchen, that assumption breaks. Voice AI provides a multi-modal layer over existing applications so a task can be completed by speaking, with the visual interface staying in sync.",
+      body: "In a warehouse, a vehicle, or a clinic, that assumption breaks. Voice AI layers over existing applications so a task can be completed by speaking, with the visual interface staying in sync.",
     },
     features: [
       { name: "Voice search and navigation", body: "Move through an application by speaking." },

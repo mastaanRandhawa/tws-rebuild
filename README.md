@@ -64,6 +64,20 @@ npm run check:all
 - `check:console` — loads every page, reports console errors, stuck reveals, missing `h1`, images without `alt`.
 - `check:contrast` — computes WCAG AA ratios on rendered text. Resolves colors through a canvas, because naive regex parsing of computed styles breaks on Tailwind's `oklab()` alpha output and reports false failures.
 - `check:motion` — asserts no animated element translates vertically, reveals never get stuck, and reduced motion shows content immediately.
+- `check:hydration` — boots its own dev server and loads every key page **in both motion modes**, failing on any server/client render mismatch.
+
+### Why `check:hydration` is separate
+
+A hydration mismatch needs two conditions at once, and every other check here misses both:
+
+1. **Development mode.** React only emits the mismatch warning in dev builds. The other checks run against `next start`, which stays completely silent — so a production-only check can never catch one.
+2. **`prefers-reduced-motion: reduce`.** A component that branches its markup on that query renders the *same* branch as the server in the default pass. It only diverges when the preference is on.
+
+That gap let a real mismatch in `GridField` reach the browser. The check is validated against the bug it was written for: reintroducing the unsafe pattern makes it exit 1 with a mismatch on 8 pages in the reduce pass and stay clean in the default pass.
+
+It boots on port 3009 with `NEXT_DIST_DIR=.next-hydration` so it never writes the `.next` a production server may be serving from, and it tears down the whole process tree — `shell: true` returns the wrapper's PID, so a plain `kill()` orphans the server and leaks the port.
+
+**Never branch rendered markup on a client-only value during the first render.** The server cannot know the user's media preferences, so it always emits the "motion allowed" branch. Use CSS (`motion-safe:`, a media query) so the markup is identical, or `useSyncExternalStore` with a `getServerSnapshot` — React uses that snapshot during hydration too, which is why `src/lib/useReducedMotion.ts` is safe and framer-motion's equivalent was not.
 
 Note: do **not** run `npm run build` while `npm run dev` is running — the production build clobbers the dev server's `.next` manifest and the dev server starts serving unstyled HTML. Stop the dev server first, or use a separate build.
 
@@ -132,6 +146,8 @@ Slots reserve their exact aspect ratio, so filling one causes **zero layout shif
 | Arrow slide | `Arrow` | Translates **x** only, 1.5 units on hover |
 
 All easing is `cubic-bezier(0.22, 1, 0.36, 1)`. `prefers-reduced-motion` collapses every duration globally in `globals.css`, and `motion-safe:` guards the blur and scale so reduced-motion users get a plain instant state.
+
+**If you have reduced motion enabled at OS level, you will see almost none of this** — the site intentionally falls back to a static presentation. That is correct behaviour, but worth knowing before judging how animated the site feels.
 
 FAQ answers fade in place — the disclosure height is not animated, so surrounding copy never slides.
 

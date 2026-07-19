@@ -23,11 +23,15 @@ export function Section({
   tone = "paper",
   className = "",
   id,
+  /** `compact` for bands whose content is short — full padding leaves them
+      floating in dead space rather than reading as a deliberate break. */
+  size = "default",
 }: {
   children: ReactNode;
   tone?: "paper" | "mist" | "ink" | "accent";
   className?: string;
   id?: string;
+  size?: "default" | "compact";
 }) {
   const tones = {
     paper: "bg-paper text-ink",
@@ -35,8 +39,10 @@ export function Section({
     ink: "bg-ink text-paper",
     accent: "bg-accent-soft text-ink",
   };
+  const padding =
+    size === "compact" ? "py-14 md:py-20" : "py-20 md:py-section";
   return (
-    <section id={id} className={`${tones[tone]} py-20 md:py-section ${className}`}>
+    <section id={id} className={`${tones[tone]} ${padding} ${className}`}>
       <Container>{children}</Container>
     </section>
   );

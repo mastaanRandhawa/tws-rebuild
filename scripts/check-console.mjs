@@ -7,8 +7,23 @@ const pages=["/","/amplifi/","/drex/","/scaida/","/authentify/","/voice-ai/",
 "/blogs/","/blogs/why-most-ai-pilots-never-reach-production/","/case-study/","/case-study/asset-management-program/",
 "/privacy-policy/","/terms-of-service/","/cookies/","/this-404-page/"];
 const browser = await chromium.launch();
-const ctx = await browser.newContext({viewport:{width:1440,height:900}});
 let totalErr=0;
+
+/**
+ * Run every page twice: once normally, once with prefers-reduced-motion.
+ *
+ * A hydration mismatch caused by branching markup on a client-only media query
+ * ONLY appears in the reduced-motion pass — the default pass renders the same
+ * branch the server did and stays silent. That blind spot let a real mismatch
+ * in GridField reach the browser.
+ */
+for (const mode of ["default", "reduce"]) {
+const ctx = await browser.newContext({
+  viewport:{width:1440,height:900},
+  ...(mode === "reduce" ? { reducedMotion: "reduce" } : {}),
+});
+console.log(`
+--- prefers-reduced-motion: ${mode} ---`);
 for(const p of pages){
   const page = await ctx.newPage();
   const errs=[];
@@ -32,6 +47,8 @@ for(const p of pages){
   console.log(`${resp.status()}  ${flag.length? 'FLAG: '+flag.join(', ') : 'clean'}  ${p}`);
   if(errs.length) errs.slice(0,3).forEach(e=>console.log('        '+e.slice(0,150)));
   await page.close();
+}
+await ctx.close();
 }
 await browser.close();
 console.log(totalErr? `\nTOTAL CONSOLE ERRORS: ${totalErr}` : "\nNo console errors on any page.");

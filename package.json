@@ -10,15 +10,15 @@
     "check:links": "node scripts/check-links.mjs",
     "check:console": "node scripts/check-console.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:all": "npm run check:links && npm run check:console && npm run check:contrast && npm run check:motion",
+    "check:all": "npm run check:links && npm run check:console && npm run check:contrast && npm run check:motion && npm run check:hydration",
     "check:motion": "node scripts/check-motion.mjs",
     "media:manifest": "tsx scripts/media-manifest.mjs",
     "media:art": "tsx scripts/generate-art.mjs",
-    "build:pages": "cross-env DEPLOY_TARGET=pages next build && node scripts/emit-redirects.mjs"
+    "build:pages": "cross-env DEPLOY_TARGET=pages next build && node scripts/emit-redirects.mjs",
+    "check:hydration": "node scripts/check-hydration.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
-    "motion": "^12.42.2",
     "next": "16.2.10",
     "next-mdx-remote": "^6.0.0",
     "react": "19.2.4",

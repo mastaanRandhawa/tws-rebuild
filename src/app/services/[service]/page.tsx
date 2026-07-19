@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Section, Eyebrow, Heading, Card, Arrow } from "@/components/ui";
+import { FeatureGrid } from "@/components/FeatureGrid";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { Media } from "@/components/Media";
@@ -50,29 +51,26 @@ export default async function ServicePage({
       />
 
       <Section tone="mist">
-        <Reveal>
-          <Eyebrow>Offerings</Eyebrow>
-          <Heading className="mt-5 max-w-3xl">
-            What sits inside this practice.
-          </Heading>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <Media
-            id={`service-${s.slug}`}
-            className="mt-12 border border-line"
-            sizes="(min-width: 1280px) 1200px, 100vw"
-          />
-        </Reveal>
-        <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {s.offerings.map((o, i) => (
-            <Reveal key={o.name} delay={i * 0.04}>
-              <div className="h-full bg-mist p-7">
-                <h3 className="text-xl">{o.name}</h3>
-                <p className="mt-2 text-base text-muted">{o.body}</p>
-              </div>
-            </Reveal>
-          ))}
+        {/* Heading paired with the visual rather than stacked above a
+            full-bleed slab: it fills the dead space beside the heading and
+            stops the image dominating the section. */}
+        <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16">
+          <Reveal>
+            <Eyebrow>Offerings</Eyebrow>
+            <Heading className="mt-5">What sits inside this practice.</Heading>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Media
+              id={`service-${s.slug}`}
+              className="border border-line"
+              sizes="(min-width: 1024px) 55vw, 100vw"
+            />
+          </Reveal>
         </div>
+        <FeatureGrid
+          items={s.offerings.map((o) => ({ title: o.name, body: o.body }))}
+          tone="mist"
+        />
       </Section>
 
       <Section tone="paper">
