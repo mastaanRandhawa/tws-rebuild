@@ -18,7 +18,7 @@ export default function BlogIndex() {
   return (
     <>
       <PageHero
-        grid
+        variant="mesh"
         eyebrow="Writing"
         title="Notes from the engineers doing the work."
         body="Longer-form thinking on data foundations, applied AI, and the gap between a pilot and a production system."

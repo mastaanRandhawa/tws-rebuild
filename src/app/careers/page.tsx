@@ -43,7 +43,7 @@ export default function CareersPage() {
   return (
     <>
       <PageHero
-        grid
+        variant="arc"
         eyebrow="Careers"
         title="Technology is built by people, not headcount."
         body="We hire for judgment and curiosity, then give people room to use both. Every team member brings something the rest of us do not have."

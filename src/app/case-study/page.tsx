@@ -16,7 +16,7 @@ export default function CaseStudyIndex() {
   return (
     <>
       <PageHero
-        grid
+        variant="mesh"
         eyebrow="Impact"
         title="What the work actually produced."
         body="Nine engagements across six sectors, described in terms of the problem, the approach, and what changed."

@@ -8,6 +8,10 @@ const pages=["/","/amplifi/","/drex/","/scaida/","/authentify/","/voice-ai/",
 "/privacy-policy/","/terms-of-service/","/cookies/","/this-404-page/"];
 const browser = await chromium.launch();
 let totalErr=0;
+let expected404=0;
+// Explicit, not a substring match on "404": any real page whose path happened
+// to contain that string would otherwise be silently exempt from the gate.
+const PROBE_404 = "/this-404-page/";
 
 /**
  * Run every page twice: once normally, once with prefers-reduced-motion.
@@ -40,10 +44,11 @@ for(const p of pages){
   const flag=[];
   if(errs.length) flag.push(`${errs.length} console errors`);
   if(stuck) flag.push(`${stuck} stuck reveals`);
-  if(h1!==1 && !p.includes('404')) flag.push(`${h1} h1 tags`);
+  if(h1!==1 && p !== PROBE_404) flag.push(`${h1} h1 tags`);
   if(noAlt) flag.push(`${noAlt} imgs missing alt`);
   if(!title) flag.push('no title');
   totalErr+=errs.length;
+  if(p === PROBE_404) expected404+=errs.length;
   console.log(`${resp.status()}  ${flag.length? 'FLAG: '+flag.join(', ') : 'clean'}  ${p}`);
   if(errs.length) errs.slice(0,3).forEach(e=>console.log('        '+e.slice(0,150)));
   await page.close();
@@ -51,4 +56,12 @@ for(const p of pages){
 await ctx.close();
 }
 await browser.close();
-console.log(totalErr? `\nTOTAL CONSOLE ERRORS: ${totalErr}` : "\nNo console errors on any page.");
+// `/this-404-page/` is an intentional probe — its 404 resource error is the
+// expected result and must not fail the gate. Anything else must.
+const unexpected = totalErr - expected404;
+console.log(
+  unexpected > 0
+    ? `\nUNEXPECTED CONSOLE ERRORS: ${unexpected}`
+    : `\nNo unexpected console errors (${expected404} expected from the 404 probe).`
+);
+if (unexpected > 0) process.exitCode = 1;

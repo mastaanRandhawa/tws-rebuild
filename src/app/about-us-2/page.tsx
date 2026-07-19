@@ -20,7 +20,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        grid
+        variant="arc"
         eyebrow="About"
         title="A data and AI firm that starts with the unglamorous part."
         body={site.mission}

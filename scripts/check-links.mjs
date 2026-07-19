@@ -40,6 +40,8 @@ const bad = [...seen.entries()].filter(([, s]) => s !== 200);
 console.log(`Crawled ${seen.size} unique internal URLs from ${ORIGIN}`);
 console.log(`OK: ${seen.size - bad.length}   Problems: ${bad.length}`);
 if (bad.length) {
+  // Exit non-zero so `check:all` actually gates on this instead of narrating.
+  process.exitCode = 1;
   console.log("\n--- NON-200 ---");
   for (const [u, s] of bad) {
     console.log(`${s}  ${u}`);

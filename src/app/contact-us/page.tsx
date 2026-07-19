@@ -16,6 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        variant="arc"
         eyebrow="Get in touch"
         title="Tell us what you are trying to decide."
         body="Describe the decision and the data you have. We will tell you plainly whether it is enough — and what it would take if it is not."

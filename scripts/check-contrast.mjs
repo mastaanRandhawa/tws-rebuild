@@ -60,4 +60,9 @@ for(const p of pages){
 }
 await browser.close();
 if(!results.length) console.log("No WCAG AA contrast failures found on any sampled page.");
-else for(const {p,r} of results){console.log(`\n${p}  — ${r.length} failures`);r.slice(0,8).forEach(f=>console.log(`   ${f.cr} (need ${f.min})  ${f.size}px  ${f.color}  "${f.t}"`));}
+else {
+  // Must fail the build, not just print. A contrast regression that only
+  // shows up in stdout is one nobody notices.
+  process.exitCode = 1;
+  for(const {p,r} of results){console.log(`\n${p}  — ${r.length} failures`);r.slice(0,8).forEach(f=>console.log(`   ${f.cr} (need ${f.min})  ${f.size}px  ${f.color}  "${f.t}"`));}
+}

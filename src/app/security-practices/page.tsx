@@ -41,7 +41,7 @@ export default function SecurityPage() {
   return (
     <>
       <PageHero
-        grid
+        variant="arc"
         eyebrow="Security"
         title="Your data stays yours."
         body="Security posture is set by the most regulated client in the portfolio, then applied to everyone. These are the practices we hold across engagements."

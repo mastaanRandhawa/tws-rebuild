@@ -18,7 +18,7 @@ export function LegalPage({
 }) {
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} body={intro} />
+      <PageHero variant="rule" eyebrow={eyebrow} title={title} body={intro} />
       <Section tone="paper">
         <div className="mx-auto max-w-3xl">
           {sections.map((s) => (

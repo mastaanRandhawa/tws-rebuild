@@ -15,7 +15,13 @@ export function SectorTemplate({ sector }: { sector: Sector }) {
   return (
     <>
       <PageHero
-        grid
+        variant="topo"
+        meta={[
+          `${sector.solutions.length} solution areas`,
+          related.length
+            ? `${related.length} documented engagement${related.length > 1 ? "s" : ""}`
+            : "Engagements on request",
+        ]}
         eyebrow={`Sector — ${sector.name}`}
         title={sector.headline}
         body={sector.summary}

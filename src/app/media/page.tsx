@@ -16,7 +16,7 @@ export default function MediaPage() {
   return (
     <>
       <PageHero
-        grid
+        variant="arc"
         eyebrow="Media"
         title="Press, announcements, and speaking."
         body="For interviews, commentary on data and AI in energy, healthcare, or finance, or conference participation, reach us directly."

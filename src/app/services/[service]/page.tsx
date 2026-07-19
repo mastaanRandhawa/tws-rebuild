@@ -43,7 +43,8 @@ export default async function ServicePage({
   return (
     <>
       <PageHero
-        grid
+        variant="flow"
+        meta={[`${s.offerings.length} offerings`, `${s.faqs.length} common questions`]}
         eyebrow={`Service — ${s.name}`}
         title={s.headline}
         body={s.summary}

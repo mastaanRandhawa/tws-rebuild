@@ -1,5 +1,16 @@
 import { chromium } from 'playwright';
 const ORIGIN="http://localhost:3000";
+/**
+ * Every assertion below routes through this. Previously the script only
+ * console.logged, so a genuine FAIL still exited 0 and `check:all` reported
+ * success — a gate that reports failure without failing is worse than none.
+ */
+let failures = 0;
+const assert = (ok, pass, fail) => {
+  console.log(ok ? `PASS: ${pass}` : `FAIL: ${fail}`);
+  if (!ok) failures++;
+};
+
 const browser=await chromium.launch();
 const ctx=await browser.newContext({viewport:{width:1440,height:900}});
 const page=await ctx.newPage();
@@ -15,7 +26,7 @@ const vertical = await page.evaluate(()=>{
   }
   return bad;
 });
-console.log(vertical.length? `FAIL: ${vertical.length} elements translate vertically`:"PASS: no vertical translation on any animated element");
+assert(vertical.length===0, "no vertical translation on any animated element", `${vertical.length} elements translate vertically`);
 vertical.slice(0,5).forEach(v=>console.log('   ',v));
 
 // 2. Track a section's Y position through reveal — must not move.
@@ -30,14 +41,14 @@ for(let i=0;i<12;i++){
 }
 const valid=samples.filter(s=>s!==null);
 const drift=Math.max(...valid)-Math.min(...valid);
-console.log(drift<1.5? `PASS: first h2 vertical drift during reveal = ${drift.toFixed(2)}px`:`FAIL: element drifted ${drift.toFixed(2)}px vertically`);
+assert(drift<1.5, `first h2 vertical drift during reveal = ${drift.toFixed(2)}px`, `element drifted ${drift.toFixed(2)}px vertically`);
 
 // 3. Reveals still fire when jumping past content.
 await page.goto(ORIGIN+"/",{waitUntil:'networkidle'});
 await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight*0.55));
 await page.waitForTimeout(1200);
 const stuck=await page.evaluate(()=>[...document.querySelectorAll('[data-reveal="hidden"]')].filter(e=>e.getBoundingClientRect().top<window.innerHeight).length);
-console.log(stuck===0? "PASS: no stuck reveals after jump-scroll":`FAIL: ${stuck} stuck reveals`);
+assert(stuck===0, "no stuck reveals after jump-scroll", `${stuck} stuck reveals`);
 
 // 4. Button label stays visible above the sweep fill.
 const btn=await page.evaluate(()=>{
@@ -57,5 +68,7 @@ const rmHidden=await rmPage.evaluate(()=>{
   const els=[...document.querySelectorAll('[data-reveal],.wipe-in')];
   return els.filter(e=>Number(getComputedStyle(e).opacity)<0.9 && e.getBoundingClientRect().top<window.innerHeight).length;
 });
-console.log(rmHidden===0? "PASS: reduced-motion shows content immediately":`FAIL: ${rmHidden} elements hidden under reduced motion`);
+assert(rmHidden===0, "reduced-motion shows content immediately", `${rmHidden} elements hidden under reduced motion`);
 await browser.close();
+if (failures) { console.log(`
+${failures} motion assertion(s) failed.`); process.exitCode = 1; }

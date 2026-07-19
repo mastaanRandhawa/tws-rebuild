@@ -16,7 +16,7 @@ export default function AlliancesPage() {
   return (
     <>
       <PageHero
-        grid
+        variant="arc"
         eyebrow="Alliances"
         title="We build on platforms our clients already trust."
         body="Partnerships chosen for engineering depth rather than logo count. Each one reflects work we do repeatedly."
