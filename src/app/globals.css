@@ -44,6 +44,9 @@
 
   --font-sans: var(--font-inter-tight), system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
 
   --text-base: 1.125rem;
   --text-base--line-height: 1.65;
@@ -65,15 +68,24 @@
     line-height: 1.65;
   }
 
-  /* Headings are light (400), never bold. This is the core of the look. */
+  /* Editorial display type: heavy grotesque, tight tracking, tight leading —
+     the reference look. (This replaces the earlier weight-400 treatment.) */
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
     text-wrap: balance;
+  }
+  /* Small headings (card titles) carry less weight so they do not shout over
+     the section headline above them. */
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   ::selection {
@@ -88,12 +100,42 @@
 }
 
 @layer utilities {
+  /* Eyebrows and meta labels: monospace, uppercase, tracked out — the
+     "spec sheet" voice from the references. */
   .text-eyebrow {
-    font-size: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
     line-height: 1.2;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 400;
+  }
+
+  /* Italic Didone accent word inside a headline. */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Hero-scale display: heaviest weight, tightest tracking. */
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  /* Product-coloured button. Reads --p-deep from an ancestor, so one class
+     restyles per product. Deep fill + white text clears AA; hover inverts. */
+  .btn-product {
+    background: var(--p-deep);
+    border-color: var(--p-deep);
+    color: #fff;
+  }
+  .btn-product:hover {
+    background: transparent;
+    color: var(--p-deep);
   }
 
   /* ---------------------------------------------------------------
@@ -192,6 +234,23 @@
   }
   .lift:hover {
     transform: scale(1.012);
+  }
+
+  /* Slow breathing scale for the hero glow. Transform-only, so it composites;
+     collapses to a static state under the global reduced-motion rule. */
+  .glow-breathe {
+    animation: glow-breathe 12s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow-breathe {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.12);
+    opacity: 1;
   }
 }
 

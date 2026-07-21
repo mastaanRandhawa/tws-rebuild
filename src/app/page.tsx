@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Container,
   Section,
   Eyebrow,
   Heading,
@@ -12,12 +11,18 @@ import {
   hueText,
 } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { HeroMedia } from "@/components/HeroMedia";
 import { Media } from "@/components/Media";
 import { ContactBand } from "@/components/ContactBand";
-import { KineticHeading } from "@/components/KineticHeading";
+import { HomeHero } from "@/components/HomeHero";
 import { ProcessFlow } from "@/components/ProcessFlow";
-import { products, services, sectors, caseStudies, partners } from "@/lib/site";
+import {
+  products,
+  services,
+  sectors,
+  caseStudies,
+  partners,
+  paletteFor,
+} from "@/lib/site";
 
 const featured = caseStudies.filter((c) =>
   [
@@ -30,38 +35,7 @@ const featured = caseStudies.filter((c) =>
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-paper">
-        <HeroMedia id="home-hero" />
-        <Container className="relative">
-          <div className="flex min-h-[78vh] flex-col justify-center py-24">
-            <Reveal>
-              <Eyebrow>Data &amp; AI, end to end</Eyebrow>
-            </Reveal>
-            <KineticHeading
-              text="The answer is already in your data. It is just in eleven different systems."
-              className="mt-6 max-w-4xl text-4xl md:text-6xl lg:text-7xl"
-            />
-            <Reveal delay={0.16}>
-              <p className="mt-8 max-w-2xl text-lg text-muted md:text-xl">
-                We unify structured and unstructured enterprise data, then put
-                agents and analytics on top of it — so a question asked in the
-                morning is answered before the decision has to be made.
-              </p>
-            </Reveal>
-            <Reveal delay={0.24}>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Button href="/contact-us/" variant="accent">
-                  Get Started
-                </Button>
-                <Button href="/amplifi/" variant="outline">
-                  Explore Amplifi
-                </Button>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
+      <HomeHero />
 
       {/* Platform */}
       <Section tone="paper">
@@ -82,20 +56,30 @@ export default function Home() {
 
         <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p, i) => {
-            const hue = hueAt(i);
+            const pal = paletteFor(p.slug);
             return (
               <Reveal key={p.slug} delay={i * 0.05}>
                 <Link
                   href={`/${p.slug}/`}
-                  className="lift group relative flex h-full flex-col bg-paper p-8 pt-9 hover:bg-accent-soft/60"
+                  className="lift group relative flex h-full flex-col bg-paper p-8 pt-9 transition-colors hover:bg-mist"
                 >
-                  <HueBar hue={hue} />
-                  <Eyebrow className={hueText[hue]} tone="muted">
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-[3px] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ background: pal.bright }}
+                  />
+                  <span
+                    className="text-eyebrow"
+                    style={{ color: pal.deep }}
+                  >
                     {p.kicker}
-                  </Eyebrow>
+                  </span>
                   <h3 className="mt-4 text-2xl">{p.name}</h3>
                   <p className="mt-3 flex-1 text-base text-muted">{p.summary}</p>
-                  <span className={`mt-6 text-base ${hueText[hue]}`}>
+                  <span
+                    className="mt-6 text-base"
+                    style={{ color: pal.deep }}
+                  >
                     Learn more <Arrow />
                   </span>
                 </Link>

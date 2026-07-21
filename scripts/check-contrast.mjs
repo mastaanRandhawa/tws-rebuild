@@ -1,6 +1,8 @@
 import { chromium } from 'playwright';
 const ORIGIN="http://localhost:3000";
-const pages=["/","/amplifi/","/services/data-services/","/sectors/energy-2/","/contact-us/","/blogs/","/careers/","/about-us-2/"];
+// Every product is sampled: each now has its own colour palette, so a
+// contrast regression could hide on any one of them.
+const pages=["/","/amplifi/","/drex/","/scaida/","/authentify/","/voice-ai/","/services/data-services/","/sectors/energy-2/","/contact-us/","/blogs/","/careers/","/about-us-2/"];
 const browser=await chromium.launch();
 const ctx=await browser.newContext({viewport:{width:1440,height:900}});
 const results=[];

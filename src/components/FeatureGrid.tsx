@@ -24,6 +24,7 @@ export function FeatureGrid({
   tone = "paper",
   hero = true,
   numbered = true,
+  color,
 }: {
   items: FeatureItem[];
   /** Surface the tiles sit on — sets the cell fill and hover target. */
@@ -31,6 +32,9 @@ export function FeatureGrid({
   /** Lead tile spans two columns. Off for very short lists, where it unbalances. */
   hero?: boolean;
   numbered?: boolean;
+  /** A single accent colour for every tile rule (a product's palette). When
+      omitted, the categorical hues cycle as before. */
+  color?: string;
 }) {
   const cell = tone === "mist" ? "bg-mist" : "bg-paper";
   const cellHover = tone === "mist" ? "hover:bg-paper" : "hover:bg-accent-soft/50";
@@ -60,7 +64,15 @@ export function FeatureGrid({
                 isHero ? "p-8 pt-9 lg:p-10 lg:pt-11" : "p-7 pt-8"
               }`}
             >
-              <HueBar hue={hueAt(i)} />
+              {color ? (
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-[3px] origin-left opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{ background: color }}
+                />
+              ) : (
+                <HueBar hue={hueAt(i)} />
+              )}
 
               <div className="flex items-start justify-between gap-4">
                 <h3 className={isHero ? "text-2xl lg:text-3xl" : "text-xl"}>

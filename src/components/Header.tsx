@@ -86,12 +86,13 @@ export function Header() {
   const impactActive = pathname.startsWith("/case-study");
 
   return (
-    <header
-      className={`sticky top-0 z-50 bg-paper/95 backdrop-blur transition-[box-shadow,background-color] duration-300 ${
-        scrolled ? "border-b border-line shadow-[0_1px_0_0_rgba(0,0,0,0.02)]" : "border-b border-transparent"
-      }`}
-      onMouseLeave={() => { cancelIntent(); setOpen(null); }}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-50 bg-paper/95 backdrop-blur transition-[box-shadow,background-color] duration-300 ${
+          scrolled ? "border-b border-line shadow-[0_1px_0_0_rgba(0,0,0,0.02)]" : "border-b border-transparent"
+        }`}
+        onMouseLeave={() => { cancelIntent(); setOpen(null); }}
+      >
       <Container>
         {/*
           Height is deliberately CONSTANT.
@@ -224,11 +225,21 @@ export function Header() {
         </div>
       )}
 
-      {/* Mobile drawer */}
+      </header>
+
+      {/*
+        Mobile drawer — rendered OUTSIDE <header>.
+
+        The header carries `backdrop-filter` (backdrop-blur), which per spec
+        makes it the containing block for any `position: fixed` descendant. A
+        drawer nested inside it therefore resolved `top-14 bottom-0` against the
+        64px header, collapsing to 8px — the menu was present but invisible.
+        Kept a sibling so `fixed` resolves against the viewport as intended.
+      */}
       {mobileOpen && (
         <div
           id="mobile-nav"
-          className="menu-in fixed inset-x-0 bottom-0 top-14 overflow-y-auto border-t border-line bg-paper lg:hidden"
+          className="menu-in fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-paper lg:hidden"
         >
           <Container className="py-8">
             {nav.map((group) => (
@@ -282,6 +293,6 @@ export function Header() {
           </Container>
         </div>
       )}
-    </header>
+    </>
   );
 }

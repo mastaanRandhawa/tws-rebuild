@@ -73,12 +73,40 @@ export type Product = {
   useCases: string[];
 };
 
+/**
+ * A distinct colour family per product, so each reads as its own thing — the
+ * reference posters' one-colour-per-piece system.
+ *
+ *   deep   — text on light surfaces; every value is AA (>=4.5:1) on white
+ *   bright — graphics, glows, the hue rule on a card
+ *   soft   — a tint background
+ *   glow   — the same bright colour as an "r,g,b" triplet for radial gradients
+ */
+export type Palette = {
+  name: string;
+  deep: string;
+  bright: string;
+  soft: string;
+  glow: string;
+};
+
+export const productPalettes: Record<string, Palette> = {
+  amplifi: { name: "blue", deep: "#1d4ed8", bright: "#3b82f6", soft: "#eff4ff", glow: "37,99,235" },
+  drex: { name: "orange", deep: "#c2410b", bright: "#f97316", soft: "#fff4ec", glow: "249,115,22" },
+  scaida: { name: "teal", deep: "#0f766e", bright: "#14b8a6", soft: "#eafaf6", glow: "20,184,166" },
+  authentify: { name: "red", deep: "#b91c1c", bright: "#ef4444", soft: "#fff0f0", glow: "239,68,68" },
+  "voice-ai": { name: "violet", deep: "#6d28d9", bright: "#8b5cf6", soft: "#f5f0ff", glow: "139,92,246" },
+};
+
+export const paletteFor = (slug: string): Palette =>
+  productPalettes[slug] ?? productPalettes.amplifi;
+
 export const products: Product[] = [
   {
     slug: "amplifi",
     name: "Amplifi",
     kicker: "Enterprise AI platform",
-    headline: "Every document, every database, one queryable mind.",
+    headline: "Every document, every database, one queryable *mind*.",
     summary:
       "Amplifi unifies the documents, video, audio, and databases scattered across your organization into a single knowledge base — then lets you deploy agents that reason over it and act.",
     problem: {
@@ -113,7 +141,7 @@ export const products: Product[] = [
     slug: "drex",
     name: "DREX",
     kicker: "Engineering document extraction",
-    headline: "Forty years of drawings, turned into an asset registry.",
+    headline: "Forty years of drawings, turned into an *asset registry*.",
     summary:
       "DREX reads engineering drawings the way an engineer does — title grids, revision blocks, asset tags, and the relationships between them — and returns structured data your systems can use.",
     problem: {
@@ -140,7 +168,7 @@ export const products: Product[] = [
     slug: "scaida",
     name: "Scaida",
     kicker: "Medical imaging AI",
-    headline: "A diagnostic assistant that reads alongside the radiologist.",
+    headline: "A diagnostic assistant that reads *alongside* the radiologist.",
     summary:
       "Scaida analyzes radiology studies for fractures, hemorrhages, and tumors, integrates with existing HIS and PACS, and prioritizes the worklist — while the clinical judgment stays with the clinician.",
     problem: {
@@ -167,7 +195,7 @@ export const products: Product[] = [
     slug: "authentify",
     name: "Authentify",
     kicker: "Deepfake detection",
-    headline: "Tell a real face from a generated one.",
+    headline: "Tell a *real* face from a generated one.",
     summary:
       "Authentify detects synthetic audio and video and authenticates identity at the point of transaction — for enterprises defending against fraud and for investigators verifying digital evidence.",
     problem: {
@@ -198,7 +226,7 @@ export const products: Product[] = [
     slug: "voice-ai",
     name: "Voice AI",
     kicker: "Conversational interface",
-    headline: "Hands free, eyes free, still in control.",
+    headline: "Hands free, eyes free, still *in control*.",
     summary:
       "Voice AI adds natural-language search, navigation, ordering, and form completion to applications — widening access for users who cannot comfortably use a screen and shortening the path for those who can.",
     problem: {

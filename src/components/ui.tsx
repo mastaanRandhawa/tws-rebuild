@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "./icons";
+import { accented } from "@/lib/richText";
 
 /* Inner max-width used by every full-bleed section. */
 export function Container({
@@ -74,7 +75,8 @@ export function Eyebrow({
   );
 }
 
-/* Headings render at weight 400 by design — see globals.css. */
+/* Bold editorial headings — see globals.css. A string child may carry `*word*`
+   markers, which render as italic serif accents. */
 export function Heading({
   children,
   level = 2,
@@ -86,11 +88,12 @@ export function Heading({
 }) {
   const Tag = `h${level}` as "h1" | "h2" | "h3";
   const sizes = {
-    1: "text-4xl md:text-6xl lg:text-7xl",
-    2: "text-3xl md:text-5xl",
+    1: "text-5xl md:text-6xl lg:text-7xl",
+    2: "text-4xl md:text-5xl lg:text-6xl",
     3: "text-xl md:text-2xl",
   };
-  return <Tag className={`${sizes[level]} ${className}`}>{children}</Tag>;
+  const content = typeof children === "string" ? accented(children) : children;
+  return <Tag className={`${sizes[level]} ${className}`}>{content}</Tag>;
 }
 
 /* Square corners, hairline border. Never rounded. */

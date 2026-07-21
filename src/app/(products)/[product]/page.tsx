@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { Section, Eyebrow, Heading, Card } from "@/components/ui";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { Reveal } from "@/components/Reveal";
-import { PageHero } from "@/components/PageHero";
+import { ProductHero } from "@/components/ProductHero";
 import { Media } from "@/components/Media";
 import { ContactBand } from "@/components/ContactBand";
-import { products } from "@/lib/site";
+import { products, paletteFor } from "@/lib/site";
 
 export function generateStaticParams() {
   return products.map((p) => ({ product: p.slug }));
@@ -35,26 +35,25 @@ export default async function ProductPage({
   const { product } = await params;
   const p = products.find((x) => x.slug === product);
   if (!p) notFound();
+  const palette = paletteFor(p.slug);
 
   return (
     <>
-      <PageHero
-        mediaId={`product-${p.slug}-hero`}
-        eyebrow={p.kicker}
-        title={p.headline}
-        body={p.summary}
-        cta={{ label: "Book a demo", href: "/contact-us/" }}
-      />
+      <ProductHero product={p} />
 
       {/* Problem — the statement is the visual event; supporting prose sits
-          beside it on a narrow measure rather than as one wide slab. */}
+          beside it on a narrow measure rather than as one wide slab. The accent
+          rule carries the product's colour. */}
       <Section tone="mist">
         <Reveal>
           <Eyebrow>The problem</Eyebrow>
         </Reveal>
         <div className="mt-8 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <Reveal>
-            <p className="border-l-2 border-accent pl-6 text-3xl leading-[1.15] md:text-4xl lg:text-5xl">
+            <p
+              className="border-l-2 pl-6 text-3xl leading-[1.15] md:text-4xl lg:text-5xl"
+              style={{ borderColor: palette.deep }}
+            >
               {p.problem.title}
             </p>
           </Reveal>
@@ -90,6 +89,7 @@ export default async function ProductPage({
         <FeatureGrid
           items={p.features.map((f) => ({ title: f.name, body: f.body }))}
           tone="mist"
+          color={palette.bright}
         />
       </Section>
 

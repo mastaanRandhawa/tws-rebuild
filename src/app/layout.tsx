@@ -1,12 +1,31 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Inter_Tight, Playfair_Display, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
 
+/* Grotesque for body and bold display. */
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/* High-contrast Didone, italic only — the editorial accent word inside a
+   headline ("*already*", "*scale*"), lifted from the reference posters. */
+const playfair = Playfair_Display({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["500", "600"],
+  display: "swap",
+});
+
+/* Monospace for the small technical labels — eyebrows, meta rows, coordinates
+   — which is where the references get their "spec sheet" feel. */
+const geistMono = Geist_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -33,7 +52,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${interTight.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${interTight.variable} ${playfair.variable} ${geistMono.variable} h-full`}
+    >
       <head>
         <noscript>
           <style>{`.js-reveal-scope [data-reveal]{opacity:1!important;transform:none!important}`}</style>
